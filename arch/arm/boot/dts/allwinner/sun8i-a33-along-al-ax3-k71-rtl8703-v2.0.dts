@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Device tree for Along AL-Ax3-K71-RTL8703-V2.0 (Laser MID-786) tablet
+ * based on the Allwinner A33 Q8 reference design.
+ */
+
+/dts-v1/;
+#include "sun8i-a33.dtsi"
+#include "sun8i-q8-common.dtsi"
+
+/ {
+	model = "Along AL-Ax3-K71-RTL8703-V2.0 (Laser MID-786)";
+	compatible = "laser,mid786", "along,al-ax3-k71-rtl8703-v2.0",
+		     "allwinner,q8-a33", "allwinner,sun8i-a33";
+};
+
+&panel {
+	compatible = "panel-dpi";
+	width-mm = <154>;
+	height-mm = <86>;
+	bits-per-color = <6>;
+
+	panel-timing {
+		clock-frequency = <51000000>;
+		hactive = <1024>;
+		vactive = <600>;
+		hback-porch = <159>;
+		hfront-porch = <160>;
+		hsync-len = <1>;
+		vback-porch = <22>;
+		vfront-porch = <12>;
+		vsync-len = <1>;
+		hsync-active = <1>;
+		vsync-active = <1>;
+		de-active = <1>;
+		pixelclk-active = <0>;
+	};
+};
+
+&tcon0_out {
+	tcon0_out_lcd: endpoint@0 {
+		reg = <0>;
+		remote-endpoint = <&panel_input>;
+	};
+};
