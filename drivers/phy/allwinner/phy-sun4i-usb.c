@@ -787,7 +787,7 @@ static int sun4i_usb_phy_probe(struct platform_device *pdev)
 			continue;
 
 		snprintf(name, sizeof(name), "usb%d_reset", i);
-		phy->reset = devm_reset_control_get_exclusive(dev, name);
+		phy->reset = devm_reset_control_get(dev, name);
 		if (IS_ERR(phy->reset)) {
 			if (PTR_ERR(phy->reset) == -ENOENT)
 				break;
@@ -867,12 +867,10 @@ static int sun4i_usb_phy_probe(struct platform_device *pdev)
 
 		ret = reset_control_assert(phy->reset);
 		if (ret) {
-			dev_err(dev, "Err asserting reset on PHY: %d\n", ret);
+			dev_err(dev, "Error asserting PHY reset: %d\n", ret);
 			return ret;
 		}
 	}
-
-	usleep_range(10, 20); /* hold PHY in reset briefly */
 
 	data->id_det_irq = gpiod_to_irq(data->id_det_gpio);
 	if (data->id_det_irq > 0) {
