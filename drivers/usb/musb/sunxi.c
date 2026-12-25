@@ -243,7 +243,7 @@ static int sunxi_musb_init(struct musb *musb)
 		ret = reset_control_assert(glue->rst);
 		if (ret)
 			goto error_clk_disable;
-		usleep_range(10, 20);
+		fsleep(10);
 		ret = reset_control_deassert(glue->rst);
 		if (ret)
 			goto error_clk_disable;
